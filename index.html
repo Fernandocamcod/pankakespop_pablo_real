@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Panqueques Pop | Compra y Venta - Emprendimiento 3ro BGU</title>
+    <!-- Google Fonts y Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container header-flex">
+            <div class="logo">
+                <h1>🥞 PANQUEQUES POP</h1>
+                <p>Compra y venta · Emprendimiento 3ro BGU · Unidad Educativa Mahanaym 2025-2026</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio" class="nav-link active"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="#productos" class="nav-link"><i class="fas fa-store"></i> Productos</a></li>
+                    <li><a href="#carrito" class="nav-link" id="cartLink"><i class="fas fa-shopping-cart"></i> Carrito <span id="cartCount" class="cart-badge">0</span></a></li>
+                    <li><a href="#pedido" class="nav-link"><i class="fas fa-clipboard-list"></i> Hacer Pedido</a></li>
+                    <li><a href="#contacto" class="nav-link"><i class="fas fa-phone"></i> Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sección Inicio -->
+        <section id="inicio">
+            <div class="container hero">
+                <h2>🥞 <span>Panqueques Pop</span> — El sabor que vende calidad</h2>
+                <p>Emprendimiento estudiantil de la Unidad Educativa Mahanaym · 3ro BGU · Periodo 2025-2026<br> 
+                🍽️ Panqueques artesanales, frescos y deliciosos. ¡Haz tu pedido ahora!</p>
+                <div class="btn-group">
+                    <a href="#productos" class="btn"><i class="fas fa-shopping-bag"></i> Ver Catálogo</a>
+                    <a href="#pedido" class="btn btn-outline"><i class="fas fa-truck"></i> Pedido Rápido</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Beneficios/Ventajas -->
+        <section id="calidad">
+            <div class="container">
+                <h2 class="section-title">🌟 ¿Por qué comprar en Panqueques Pop?</h2>
+                <div class="cards-grid">
+                    <div class="card">
+                        <i class="fas fa-seedling"></i>
+                        <h3>Ingredientes Frescos</h3>
+                        <p>Harina fortificada, huevos de corral y leche local garantizan calidad única.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Control de Calidad</h3>
+                        <p>Proceso estricto: temperatura, punto de cocción y análisis sensorial.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-hand-sparkles"></i>
+                        <h3>Higiene certificada</h3>
+                        <p>Protocolos BPM certificados por el laboratorio estudiantil.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-truck-fast"></i>
+                        <h3>Entregas rápidas</h3>
+                        <p>Pedidos listos en 24 horas · Entrega en la unidad educativa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Catálogo de Productos -->
+        <section id="productos">
+            <div class="container">
+                <h2 class="section-title">🛒 Nuestros Productos</h2>
+                <div class="products-grid" id="productsContainer">
+                    <!-- Los productos se cargarán desde JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Carrito de Compras -->
+        <section id="carrito">
+            <div class="container">
+                <h2 class="section-title">🛍️ Mi Carrito</h2>
+                <div class="cart-container" id="cartContainer">
+                    <div id="cartItemsList">
+                        <p style="text-align: center; color: #7a5a44;">Tu carrito está vacío. ¡Agrega productos!</p>
+                    </div>
+                    <div class="cart-total" id="cartTotal">
+                        <h3>Total: $<span id="totalAmount">0.00</span></h3>
+                        <button id="clearCartBtn" class="btn-clear"><i class="fas fa-trash-alt"></i> Vaciar carrito</button>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <a href="#pedido" class="btn"><i class="fas fa-clipboard-list"></i> Continuar con el pedido</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Formulario de Pedido -->
+        <section id="pedido">
+            <div class="container">
+                <h2 class="section-title">📝 Realizar Pedido</h2>
+                <div class="survey-box">
+                    <p style="text-align: center; font-weight: 500;">Completa el formulario para confirmar tu compra</p>
+                    
+                    <div id="orderSummary" class="order-summary">
+                        <h3>Resumen de tu pedido:</h3>
+                        <div id="orderSummaryContent">No hay productos en el carrito</div>
+                    </div>
+
+                    <form id="orderForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Nombre completo *</label>
+                                <input type="text" id="clientName" required placeholder="Ej: María González">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-envelope"></i> Correo electrónico *</label>
+                                <input type="email" id="clientEmail" required placeholder="cliente@ejemplo.com">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-graduation-cap"></i> Curso/Grado</label>
+                                <input type="text" id="clientCourse" placeholder="Ej: 3ro BGU 'A'">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-phone"></i> Teléfono / WhatsApp *</label>
+                                <input type="tel" id="clientPhone" required placeholder="099 999 9999">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar-alt"></i> Fecha de entrega</label>
+                                <input type="date" id="deliveryDate">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-money-bill-wave"></i> Método de pago</label>
+                                <select id="paymentMethod">
+                                    <option value="Efectivo">Efectivo (al entregar)</option>
+                                    <option value="Transferencia">Transferencia bancaria</option>
+                                    <option value="Yappy/Payphone">Yappy / Payphone</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-comment-dots"></i> Observaciones (sabor, topping extra, etc.)</label>
+                            <textarea rows="2" id="orderNotes" placeholder="Ej: Sin azúcar extra, con miel..."></textarea>
+                        </div>
+                        <div style="text-align: center;">
+                            <button type="button" id="submitOrder" class="btn-submit"><i class="fas fa-check-circle"></i> Confirmar Pedido</button>
+                        </div>
+                        <div id="orderFeedback" style="text-align: center; margin-top: 1rem;"></div>
+                        <div id="whatsappButtonContainer" style="text-align: center; margin-top: 1rem;"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Contacto / Datos del emprendimiento -->
+        <section id="contacto">
+            <div class="container">
+                <h2 class="section-title">📞 Contacto y Redes</h2>
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <i class="fab fa-whatsapp"></i>
+                        <h3>WhatsApp</h3>
+                        <p>+593 98 334 5277</p>
+                        <small>Ventas y entregas</small>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fab fa-instagram"></i>
+                        <h3>Instagram</h3>
+                        <p>@panqueques_pop</p>
+                        <small>Síguenos para promociones</small>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Ubicación</h3>
+                        <p>Unidad Educativa Mahanaym</p>
+                        <small>Entregas dentro de la institución</small>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Horarios</h3>
+                        <p>Lun - Vie: 8:00 - 14:00</p>
+                        <small>Pedidos con 24h de anticipación</small>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <p class="highlight-badge"><i class="fas fa-chart-line"></i> 📊 Más de 120 unidades vendidas en la feria escolar · 95% de satisfacción</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><i class="fas fa-graduation-cap"></i> Proyecto de Emprendimiento - 3ro BGU "Unidad Educativa Mahanaym" 2025-2026</p>
+            <p>Profesor guía: Lic. María Fernanda López · Asignatura: Emprendimiento y Gestión</p>
+            <p style="margin-top: 0.5rem;">🍽️ “Calidad que Endulza el Conocimiento” 🥞</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
